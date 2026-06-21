@@ -1,0 +1,42 @@
+﻿using Aliya_TheRemainingStars.StoryLine;
+using EasySaving;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aliya_TheRemainingStars
+{
+    /// <summary>
+    /// 从此处加载余星的流程
+    /// </summary>
+    public class MyFlowchartLoader
+    {
+        const string kFileName = "StoryLine";
+        const string kKey = "Value";
+
+
+        public static void Save(StoryLineBase sl)
+        {
+            Type type = sl == null ? typeof(SL_Prologue) : sl.GetType();
+            SavingPack pack = new SavingPack();
+            pack.Add(kKey, sl);
+            DataSaving.Save(pack, kFileName);
+        }
+
+        public static void Load()
+        {
+            QLog.Log("<余星>故事线已启动");
+            QLog.Log("作者:Bilibili-奈盏TrAnslucEnt (.Aka Enzera)");
+
+            //new StoryLine.SL_Prologue().ExecuteStoryLine();
+            SavingPack pack = DataSaving.Load(kFileName, true);
+            Type type;
+            if (pack == null)
+                type = typeof(SL_Prologue);
+            else
+                type = pack.TryGetValue<Type>(kKey, typeof(SL_Prologue));
+        }
+    }
+}

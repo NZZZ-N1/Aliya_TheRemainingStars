@@ -1,0 +1,70 @@
+﻿using BepInEx;
+using BepInEx.Unity.Mono;
+using CustomCommand;
+using Cysharp.Threading.Tasks;
+using EasySaving;
+using Fungus;
+using OverallTK.Generic;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Aliya_TheRemainingStars
+{
+    [BepInPlugin("1.0", "彼方的她：余星", "1.0.0")]
+    public class GameLinker : BaseUnityPlugin
+    {
+        public void Awake()
+        {
+            new QLog(Logger);
+            new ForcedMsgSender();
+            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TheRemainingStarsSavings");
+            QLog.Log("余星存档路径:" + path);
+            new SavingInfo(path, "rsd", transform);
+            QLog.Log("<彼方的她：余星> 加载完成");
+        }
+
+        public void Start()
+        {
+            if (MyFlowchartLoader.HaveSaving())
+                MyFlowchartLoader.Load();
+        }
+
+        float time_1_1 = 0;
+        public void Update()
+        {
+            string flowchartName = FlowchartMgr.GetInstance().NowFlowchartName;
+            string blockName = FlowchartMgr.GetInstance().NowBlockName;
+
+#if DEBUG
+            if (Input.GetKeyDown(KeyCode.F5))
+            {
+                FlowchartMgr.GetInstance().ExecuteFlowChart("Daily_2-4", "END");
+            }
+            if (Input.GetKeyDown(KeyCode.F6))
+            {
+                QLog.Log(flowchartName  + "/" + blockName);
+            }
+#endif
+
+            if (flowchartName == "Daily_2-4" && blockName == "NEXT")
+            {
+                MyFlowchartLoader.Load(true);
+            }
+
+            if (flowchartName == "1-1" && blockName == "1-1")
+                time_1_1 += Time.deltaTime;
+            else
+                time_1_1 = 0;
+            if (time_1_1 > 2)
+            {
+                MyFlowchartLoader.Remove();
+                time_1_1 = 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,73 @@
+﻿using EasySaving;
+using OverallTK.Generic;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aliya_TheRemainingStars
+{
+    public class MessageRecordTempUnit
+    {
+        public string msg;
+        public EMessageSource source;
+
+        public MessageRecordTempUnit(string msg, EMessageSource source)
+        {
+            this.msg = msg;
+            this.source = source;
+        }
+
+        public MessageRecordTempUnit()
+        {
+
+        }
+    }
+
+    public static class MessageRecorder
+    {
+        const string FILENAME = "msgRcd";
+        const string KEY = "value";
+
+        /// <summary>
+        /// 保存聊天记录
+        /// </summary>
+        public static void Save()
+        {
+            MessageMgr messageMgr = SingletonMono<MessageMgr>.GetInstance();
+            MessageRecord record = messageMgr.AllMessageRecord;
+            IReadOnlyList<MessageData> allMessages = record.Messages;
+            LinkedList<MessageRecordTempUnit> list = new LinkedList<MessageRecordTempUnit>();
+
+            foreach (MessageData i in allMessages)
+            {
+                if (i.messageType == EMessageType.Image)
+                    continue;
+                MessageRecordTempUnit t = new MessageRecordTempUnit(i.text, i.messageSource);
+                list.AddLast(t);
+                UnityEngine.Debug.Log(t.source + "/" + t.msg);
+            }
+
+            MessageRecordTempUnit[] arr = list.ToArray();
+            SavingPack pack = new SavingPack();
+            pack.Add(KEY, arr);
+            DataSaving.Save(pack, FILENAME);
+        }
+
+        /// <summary>
+        /// 输出聊天记录
+        /// </summary>
+        public static void Dump()
+        {
+            SavingPack pack = DataSaving.Load(FILENAME, true);
+            if (pack == null)
+                return;
+            MessageRecordTempUnit[] arr = pack.TryGetValue(KEY, new MessageRecordTempUnit[0]);
+            foreach (var i in arr)
+            {
+                ForcedMsgSender.AsyncSendText(i.msg, i.source);
+            }
+        }
+    }
+}

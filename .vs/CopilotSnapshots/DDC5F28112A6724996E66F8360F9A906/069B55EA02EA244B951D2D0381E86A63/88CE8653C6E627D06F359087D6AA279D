@@ -1,0 +1,98 @@
+﻿using Aliya_TheRemainingStars.StoryLine;
+using EasySaving;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Aliya_TheRemainingStars
+{
+    /// <summary>
+    /// 从此处加载余星的流程
+    /// </summary>
+    public class MyFlowchartLoader
+    {
+        const string kFileName = "StoryLine";
+        const string kKey = "Value";
+
+
+        public static void Save(StoryLineBase sl)
+        {
+            Type type = sl == null ? null : sl.GetType();
+            SavingPack pack = new SavingPack();
+            pack.Add(kKey, type);
+            DataSaving.Save(pack, kFileName);
+            QLog.Log("存档已保存");
+        }
+
+        public static void Remove()
+        {
+            SavingPack pack = new SavingPack();
+            pack.Add(kKey, null);
+            DataSaving.Save(pack, kFileName);
+        }
+
+        //是否存在余星存档
+        public static bool HaveSaving()
+        {
+            SavingPack pack = DataSaving.Load(kFileName, true);
+            if (pack == null)
+                return false;
+            if (pack.TryGetValue<Type>(kKey, null) == null)
+                return false;
+            return true;
+        }
+
+        public static void Load(bool loadPrologueWhenNoSaving = false)
+        {
+            QLog.Log("<余星>故事线已启动");
+            QLog.Log("作者:Bilibili-奈盏TrAnslucEnt (.Aka Enzera)");
+
+            SavingPack pack = DataSaving.Load(kFileName, true);
+            Type type;
+            if (pack == null)
+            {
+                Save(null);
+                type = null;
+            }
+            else
+                type = pack.TryGetValue<Type>(kKey, null);
+            if (type == null)
+            {
+                if (loadPrologueWhenNoSaving)
+                {
+                    type = typeof(SL_Prologue);
+                }
+                else
+                {
+                    QLog.Log("加载空余星存档");
+                    return;
+                }
+            }
+            QLog.Log("2");
+            try
+            {
+                if (!typeof(StoryLineBase).IsAssignableFrom(type))
+                {
+                    QLog.Log($"类型 {type.FullName} 不是 StoryLineBase 的子类，无法实例化", UnityEngine.LogType.Error);
+                    return;
+                }
+
+                var instance = Activator.CreateInstance(type) as StoryLineBase;
+                if (instance == null)
+                {
+                    QLog.Log($"无法创建类型 {type.FullName} 的实例", UnityEngine.LogType.Error);
+                    return;
+                }
+
+                QLog.Log("3");
+                instance.ExecuteStoryLine();
+            }
+            catch (Exception ex)
+            {
+                QLog.Log($"创建或执行故事线时发生异常: {ex}", UnityEngine.LogType.Error);
+            }
+        }
+    }
+}

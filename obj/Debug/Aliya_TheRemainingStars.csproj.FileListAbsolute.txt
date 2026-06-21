@@ -1,0 +1,17 @@
+D:\SteamApp\steamapps\common\Aliya\BepInEx\plugins\Aliya_TheRemainingStars.dll
+D:\SteamApp\steamapps\common\Aliya\BepInEx\plugins\Aliya_TheRemainingStars.pdb
+F:\Ahead_CodeProjects\Aliya_TheRemainingStars\obj\Debug\Aliya_TheRemainingStars.csproj.AssemblyReference.cache
+F:\Ahead_CodeProjects\Aliya_TheRemainingStars\obj\Debug\Aliya_TheRemainingStars.csproj.CoreCompileInputs.cache
+F:\Ahead_CodeProjects\Aliya_TheRemainingStars\obj\Debug\Aliya_Th.B8439EEA.Up2Date
+F:\Ahead_CodeProjects\Aliya_TheRemainingStars\obj\Debug\Aliya_TheRemainingStars.dll
+F:\Ahead_CodeProjects\Aliya_TheRemainingStars\obj\Debug\Aliya_TheRemainingStars.pdb
+D:\AliyaTheRemainingStars\MainBpFile\obj\Debug\Aliya_TheRemainingStars.csproj.AssemblyReference.cache
+D:\AliyaTheRemainingStars\MainBpFile\obj\Debug\Aliya_TheRemainingStars.csproj.CoreCompileInputs.cache
+D:\AliyaTheRemainingStars\MainBpFile\obj\Debug\Aliya_Th.B8439EEA.Up2Date
+D:\AliyaTheRemainingStars\MainBpFile\obj\Debug\Aliya_TheRemainingStars.dll
+D:\AliyaTheRemainingStars\MainBpFile\obj\Debug\Aliya_TheRemainingStars.pdb
+D:\AliyaTheRemainingStars\ModSelf\MainBpFile\obj\Debug\Aliya_TheRemainingStars.csproj.AssemblyReference.cache
+D:\AliyaTheRemainingStars\ModSelf\MainBpFile\obj\Debug\Aliya_TheRemainingStars.csproj.CoreCompileInputs.cache
+D:\AliyaTheRemainingStars\ModSelf\MainBpFile\obj\Debug\Aliya_TheRemainingStars.dll
+D:\AliyaTheRemainingStars\ModSelf\MainBpFile\obj\Debug\Aliya_TheRemainingStars.pdb
+D:\AliyaTheRemainingStars\ModSelf\MainBpFile\obj\Debug\Aliya_Th.B8439EEA.Up2Date

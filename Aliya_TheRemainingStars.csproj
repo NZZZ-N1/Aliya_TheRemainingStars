@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D4F314D5-3E89-4469-9FAB-1E3750E22AC5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Aliya_TheRemainingStars</RootNamespace>
+    <AssemblyName>Aliya_TheRemainingStars</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>D:\SteamApp\steamapps\common\Aliya\BepInEx\plugins\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="EasySaving\DataSaving.cs" />
+    <Compile Include="EasySaving\InfoInstanceMissingException.cs" />
+    <Compile Include="EasySaving\SavingInfo.cs" />
+    <Compile Include="EasySaving\SavingPack.cs" />
+    <Compile Include="EasySaving\SavingPair.cs" />
+    <Compile Include="EasySaving\SavingTemp.cs" />
+    <Compile Include="FlowchartBuilder.cs" />
+    <Compile Include="GameLinker.cs" />
+    <Compile Include="ForcedMsgSender.cs" />
+    <Compile Include="DataMgrRestartInterceptor.cs" />
+    <Compile Include="INFO.cs" />
+    <Compile Include="MessageRecord.cs" />
+    <Compile Include="MusicController.cs" />
+    <Compile Include="MyFlowchartLoader.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QLog.cs" />
+    <Compile Include="StoryLine\SL1_Reunite\SL_Reunite_2.cs" />
+    <Compile Include="StoryLine\SL2_UnexpectedVisitor\SL_UnexpectedVisitor1.cs" />
+    <Compile Include="StoryLine\SL2_UnexpectedVisitor\SL_UnexpectedVisitor2.cs" />
+    <Compile Include="StoryLine\SL2_UnexpectedVisitor\SL_UnexpectedVisitor3.cs" />
+    <Compile Include="StoryLine\SL2_UnexpectedVisitor\SL_UnexpectedVisitor4.cs" />
+    <Compile Include="StoryLine\SL2_UnexpectedVisitor\SL_UnexpectedVisitor7.cs" />
+    <Compile Include="StoryLine\SL2_UnexpectedVisitor\SL_UnexpectedVisitor6.cs" />
+    <Compile Include="StoryLine\SL2_UnexpectedVisitor\SL_UnexpectedVisitor5.cs" />
+    <Compile Include="StoryLine\SL3_FamilyAgain\SL3_FamilyAgain3.cs" />
+    <Compile Include="StoryLine\SL3_FamilyAgain\SL3_FamilyAgain2.cs" />
+    <Compile Include="StoryLine\SL3_FamilyAgain\SL3_FamilyAgain1.cs" />
+    <Compile Include="StoryLine\SL4_NewHope\SL4_NewHope3.cs" />
+    <Compile Include="StoryLine\SL4_NewHope\SL4_NewHope2.cs" />
+    <Compile Include="StoryLine\SL4_NewHope\SL4_NewHope1.cs" />
+    <Compile Include="StoryLine\SL5_Patriotism\SL5_Patriotism5.cs" />
+    <Compile Include="StoryLine\SL5_Patriotism\SL5_Patriotism4.cs" />
+    <Compile Include="StoryLine\SL5_Patriotism\SL5_Patriotism3.cs" />
+    <Compile Include="StoryLine\SL5_Patriotism\SL5_Patriotism2.cs" />
+    <Compile Include="StoryLine\SL5_Patriotism\SL5_Patriotism1.cs" />
+    <Compile Include="StoryLine\SL6_Tragedy\SL6_Tragedy4.cs" />
+    <Compile Include="StoryLine\SL6_Tragedy\SL6_Tragedy3.cs" />
+    <Compile Include="StoryLine\SL6_Tragedy\SL6_Tragedy2.cs" />
+    <Compile Include="StoryLine\SL6_Tragedy\SL6_Tragedy1.cs" />
+    <Compile Include="StoryLine\SL7_Departure\SL7_End.cs" />
+    <Compile Include="StoryLine\SL7_Departure\SL7_Departure2.cs" />
+    <Compile Include="StoryLine\SL7_Departure\SL7_Departure1.cs" />
+    <Compile Include="StoryLine\StoryLineWaitingSkipper.cs" />
+    <Compile Include="StoryLine\SL1_Reunite\SL_Reunite_1.cs" />
+    <Compile Include="StoryLine\_Example\SL_Example_2.cs" />
+    <Compile Include="StoryLine\_Example\SL_Example_1.cs" />
+    <Compile Include="StoryLine\SL0\SL_Prologue.cs" />
+    <Compile Include="StoryLine\StoryLineBase.cs" />
+    <Compile Include="WindowNameSetter.cs" />
+    <Compile Include="CustomActionCommand.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony, Version=2.10.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\..\..\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="BepInEx.Core">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\BepInEx\core\BepInEx.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.Common">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\BepInEx\core\BepInEx.Unity.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.Mono">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\BepInEx\core\BepInEx.Unity.Mono.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.Mono.Preloader">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\BepInEx\core\BepInEx.Unity.Mono.Preloader.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Fungus">
+      <HintPath>..\..\..\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\Fungus.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Serialization" />
+    <Reference Include="System.Xml.XmlSerializer">
+      <HintPath>..\..\SteamApp\steamapps\common\Aliya\SDK\System.Xml.XmlSerializer.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask">
+      <HintPath>..\..\..\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UniTask.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask.Addressables">
+      <HintPath>..\..\..\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UniTask.Addressables.dll</HintPath>
+    </Reference>
+    <Reference Include="UniTask.DOTween">
+      <HintPath>..\..\..\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UniTask.DOTween.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputForUIModule">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.InputForUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputModule">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.InputModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.UIElementsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>D:\SteamApp\steamapps\common\Aliya\Aliya_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
